@@ -29,8 +29,9 @@ const columns = [
     head: 'Developers',
     items: [
       { label: 'Overview', href: '/developers/' },
-      { label: 'Docs', href: LINKS.tempoDocs.href, external: true },
-      { label: 'GitHub', href: LINKS.founderGithub.href, external: true },
+      { label: 'Docs', href: LINKS.platformDocs.href, external: true },
+      { label: 'Tempo docs', href: LINKS.tempoDocs.href, external: true },
+      { label: 'GitHub', href: LINKS.builderGithub.href, external: true },
     ],
   },
   {
@@ -51,7 +52,7 @@ const columns = [
     <div class="ft__brand">
       <Wordmark />
       <p class="ft__tag">
-        Payout infrastructure for money moving into and out of Africa. Built in Abuja, Nigeria.
+        Payout infrastructure for money moving into and out of Africa. Built in Nigeria.
       </p>
       <span class="ft__pill">
         <span class="ft__dot" aria-hidden="true"></span>
@@ -96,18 +97,6 @@ const columns = [
       run through licensed partners.
     </p>
     <p class="ft__copy">&copy; {year} Corridor Finance</p>
-
-    {/*
-      Reserved slot. If a Stellar Community Fund award is received, any
-      "built on Stellar" or "SCF award recipient" mention goes here, next to
-      SCF's required disclaimer, with no SDF logo. Keep it commented out
-      until an award is actually in hand.
-
-      <p class="ft__scf">
-        Corridor Finance is a Stellar Community Fund award recipient.
-        <span>[SCF required disclaimer text goes here, verbatim.]</span>
-      </p>
-    */}
   </div>
 </footer>
 

@@ -9,6 +9,7 @@ import MarqueeCta from '../components/MarqueeCta.astro';
 import { LINKS, type LinkId } from '../config/links';
 
 const cards: LinkId[] = [
+  'platformDocs',
   'tempoDocs',
   'tempoSource',
   'hubStellarSource',
@@ -24,10 +25,10 @@ const cards: LinkId[] = [
   <PageHero
     eyebrow="01 / Developers"
     title="One API and SDK for local-currency payouts."
-    lede="Docs, source and the hosted API. Every badge says where that piece actually runs."
+    lede="Docs, source and the hosted API across both settlement networks. Every badge says where that piece actually runs."
   >
-    <Button slot="cta" href={LINKS.tempoDocs.href} external>Read the docs</Button>
-    <Button slot="cta" href={LINKS.founderGithub.href} external variant="ghost">View on GitHub</Button>
+    <Button slot="cta" href={LINKS.platformDocs.href} external>Read the docs</Button>
+    <Button slot="cta" href={LINKS.builderGithub.href} external variant="ghost">View on GitHub</Button>
     <SurfaceArt slot="art" />
   </PageHero>
 

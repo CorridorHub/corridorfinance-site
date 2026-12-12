@@ -3,9 +3,10 @@
  * site. A status change is a one-line edit here and nowhere else.
  *
  * Rule: never publish a badge that overstates where something actually runs.
- * Nothing in the Stellar build has touched Stellar mainnet, so every Stellar
- * entry reads Testnet. The invariant at the bottom of this file fails the
- * build if that slips.
+ * Corridor settles on two networks and they are not at the same stage. Tempo
+ * has paid a Nigerian bank on mainnet; nothing in the Stellar build has
+ * touched Stellar mainnet, so every Stellar entry reads Testnet. The invariant
+ * at the bottom of this file fails the build if that slips.
  */
 
 export type StatusId = 'live-mainnet' | 'live' | 'testnet' | 'coming-soon' | 'none';
@@ -41,6 +42,7 @@ export interface LinkEntry {
 }
 
 export type LinkId =
+  | 'platformDocs'
   | 'tempoConsole'
   | 'tempoDocs'
   | 'tempoSource'
@@ -48,10 +50,22 @@ export type LinkId =
   | 'rampStellarSource'
   | 'rampMultichain'
   | 'contact'
-  | 'founderSite'
-  | 'founderGithub';
+  | 'builderSite'
+  | 'builderGithub';
 
 export const LINKS: Record<LinkId, LinkEntry> = {
+  /**
+   * The platform documentation, on Corridor's own domain. It covers Corridor
+   * Core, the Hub and the Ramp across both settlement networks and labels the
+   * network on every claim, so it carries no single network badge itself.
+   */
+  platformDocs: {
+    label: 'Corridor Finance: docs',
+    href: 'https://docs.corridorfinance.tech',
+    status: 'live',
+    external: true,
+    blurb: 'The platform docs: Core, Hub and Ramp, with the network named on every claim.',
+  },
   tempoConsole: {
     label: 'Corridor on Tempo: console',
     href: 'https://corridorapp.udokaam.dev/console/',
@@ -65,7 +79,7 @@ export const LINKS: Record<LinkId, LinkEntry> = {
     href: 'https://corridor.udokaam.dev',
     status: 'live',
     external: true,
-    blurb: 'Integration guides, references and the payout evidence.',
+    blurb: "The Tempo deployment's own guides, references and payout evidence.",
     network: 'tempo',
   },
   tempoSource: {
@@ -78,7 +92,7 @@ export const LINKS: Record<LinkId, LinkEntry> = {
   },
   hubStellarSource: {
     label: 'Corridor Hub on Stellar: source',
-    href: 'https://github.com/Udoka-AM/corridorHub',
+    href: 'https://github.com/CorridorHub/corridorHub',
     status: 'testnet',
     external: true,
     blurb: 'The Stellar-native Hub, on testnet.',
@@ -86,7 +100,7 @@ export const LINKS: Record<LinkId, LinkEntry> = {
   },
   rampStellarSource: {
     label: 'Corridor Ramp on Stellar: API + SDK',
-    href: 'https://github.com/Udoka-AM/corridorHub/tree/main/packages/ramp',
+    href: 'https://github.com/CorridorHub/corridorHub/tree/main/packages/ramp',
     status: 'testnet',
     external: true,
     blurb: 'The hosted payout API and the TypeScript SDK, on testnet.',
@@ -106,13 +120,13 @@ export const LINKS: Record<LinkId, LinkEntry> = {
     status: 'none',
     external: true,
   },
-  founderSite: {
+  builderSite: {
     label: 'udokaam.dev',
     href: 'https://udokaam.dev',
     status: 'none',
     external: true,
   },
-  founderGithub: {
+  builderGithub: {
     label: 'GitHub',
     href: 'https://github.com/Udoka-AM',
     status: 'none',
